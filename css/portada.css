@@ -61,6 +61,20 @@ a { color: var(--acento); }
   text-decoration: none;
 }
 
+/* Botón de Google Drive */
+.boton-drive {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 18px;
+  background: #1a73e8;      /* azul de Google */
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.boton-drive:hover { background: #1558b0; }
+
 #tema {
   margin-left: auto;        /* empuja el botón a la derecha */
   font-size: 22px;
