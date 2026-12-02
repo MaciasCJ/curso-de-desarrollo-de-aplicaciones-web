@@ -127,12 +127,12 @@ th, td {
 }
 
 .destacada th {                     /* primera fila destacada */
-  background: #6a1b9a;
+  background: #c62828;              /* rojo */
   color: #fff;
 }
 
 .combinada {                        /* fila 4 combinada y centrada */
-  background: #ffe0b2;
+  background: #ffcdd2;              /* rojo claro */
   font-weight: bold;
   text-align: center;
 }
