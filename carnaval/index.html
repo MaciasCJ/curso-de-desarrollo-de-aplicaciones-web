@@ -6,8 +6,9 @@
     ├── agrupaciones.html
     ├── css/
     │   └── estilos.css
-    └── img/
-        └── gran-teatro-falla.jpg
+    ├── img/
+    │   └── Gran_Teatro_Falla.jpg
+    └── prompts.txt
 -->
 <html lang="es">
 <head>
@@ -16,15 +17,15 @@
   <title>Carnaval de Cádiz</title>
   <meta name="description" content="Página sobre el Carnaval de Cádiz - Examen Aplicaciones Web">
   <meta name="author" content="Jesús Macías Castro">
-  <!-- Ruta relativa a la hoja de estilos (carpeta css/); "?v=5" obliga a descargar la versión nueva -->
-  <link rel="stylesheet" href="css/estilos.css?v=5">
+  <!-- Ruta relativa a la hoja de estilos (carpeta css/); "?v=6" obliga a descargar la versión nueva -->
+  <link rel="stylesheet" href="css/estilos.css?v=6">
 </head>
 <body>
 
   <!-- CABECERA FIJA con título y mi nombre (position: fixed en el CSS) -->
   <header class="cabecera">
-    <h1>Carnaval de Cádiz</h1>
-    <p class="autor">Jesús Macías Castro</p>
+    <h1>Examen AW — Jesús Macías Castro</h1>
+    <p class="autor">Carnaval de Cádiz</p>
   </header>
 
   <!-- CONTENEDOR GENERAL: menú a la izquierda + contenido central -->
@@ -46,15 +47,15 @@
     <!-- CONTENIDO CENTRAL: 3 cajas en fila (CSS Grid) -->
     <main class="cajas">
 
-      <!-- CAJA 1: texto informativo -->
+      <!-- CAJA 1: texto informativo sobre el origen e historia -->
       <section class="caja" id="info">
-        <h2>La fiesta</h2>
+        <h2>Origen e historia</h2>
         <div class="contenido">
-          <p>El Carnaval de Cádiz se celebra cada febrero y es una de las fiestas más populares de España.</p>
-          <p>Su protagonista es la crítica con humor: chirigotas, comparsas, coros y cuartetos cantan coplas sobre la actualidad.</p>
-          <p>Las agrupaciones compiten en el Concurso Oficial (COAC) del Gran Teatro Falla.</p>
+          <p>Las primeras referencias al Carnaval de Cádiz son del <strong>siglo XVI</strong>, lo que lo convierte en una de las fiestas más antiguas de la ciudad.</p>
+          <p>Su seña de identidad es el <strong>humor</strong>: las agrupaciones cantan coplas que critican la actualidad con ingenio.</p>
+          <p>En <strong>1980</strong> fue declarado Fiesta de Interés Turístico Internacional, y hoy su gran cita es el Concurso del Gran Teatro Falla.</p>
         </div>
-        <footer class="pie-caja">Fuente: tradición gaditana</footer>
+        <footer class="pie-caja">Pie de caja 1 · Historia del carnaval</footer>
       </section>
 
       <!-- CAJA 2: imagen centrada y ajustada sin deformarse (object-fit) -->
@@ -62,9 +63,9 @@
       <section class="caja" id="imagen">
         <h2>Gran Teatro Falla</h2>
         <div class="contenido centrado">
-          <img src="img/gran-teatro-falla.jpg" alt="Fachada del Gran Teatro Falla de Cádiz">
+          <img src="img/Gran_Teatro_Falla.jpg" alt="Fachada del Gran Teatro Falla de Cádiz">
         </div>
-        <footer class="pie-caja">Sede del Concurso de Agrupaciones (COAC)</footer>
+        <footer class="pie-caja">Gran Teatro Falla</footer>
       </section>
 
       <!-- CAJA 3: tabla de lunes a viernes -->
@@ -72,28 +73,30 @@
         <h2>Semana del COAC</h2>
         <div class="contenido">
           <table>
-            <!-- thead: fila 1 destacada (encabezados th) -->
+            <!-- thead: fila de encabezado con los días -->
             <thead>
               <tr class="destacada">
                 <th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th>
               </tr>
             </thead>
-            <!-- tbody: filas 2 y 3 con datos -->
+            <!-- tbody: datos (la primera columna se destaca con CSS) -->
             <tbody>
-            <tr>
-              <td>Sesión 1</td><td>Sesión 2</td><td>Sesión 3</td><td>Sesión 4</td><td>Sesión 5</td>
-            </tr>
-            <tr>
-              <td>20:00</td><td>20:00</td><td>20:00</td><td>20:00</td><td>20:00</td>
-            </tr>
-            <!-- Fila 4: una sola celda que ocupa las 5 columnas (colspan) y centrada -->
-            <tr>
-              <td colspan="5" class="combinada">Gran Final en el Teatro Falla</td>
-            </tr>
+              <tr>
+                <td>Coros</td><td><abbr title="Comparsas">Comp.</abbr></td><td><abbr title="Chirigotas">Chirig.</abbr></td><td><abbr title="Cuartetos">Cuart.</abbr></td><td>Final</td>
+              </tr>
+              <tr>
+                <td>20:00</td><td>20:30</td><td>20:30</td><td>21:00</td><td>22:00</td>
+              </tr>
             </tbody>
+            <!-- tfoot: 4ª fila, una sola celda que ocupa las 5 columnas (colspan) y centrada -->
+            <tfoot>
+              <tr>
+                <td colspan="5" class="combinada">Gran Final del COAC en el Teatro Falla</td>
+              </tr>
+            </tfoot>
           </table>
         </div>
-        <footer class="pie-caja">Horario orientativo</footer>
+        <footer class="pie-caja">Pie de caja 3 · Horario orientativo</footer>
       </section>
 
     </main>

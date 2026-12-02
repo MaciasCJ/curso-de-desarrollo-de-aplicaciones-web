@@ -16,7 +16,7 @@ body {
   position: fixed;                  /* se quedan quietos al hacer scroll */
   left: 0;
   right: 0;                         /* de lado a lado */
-  background: linear-gradient(90deg, #8e0000, #d32f2f);  /* gradiente CSS en tonos rojos */
+  background: linear-gradient(90deg, #c62828, #ff9800);  /* gradiente CSS de rojo a naranja */
   color: #fff;
   text-align: center;
   z-index: 10;                      /* por encima del contenido */
@@ -29,8 +29,8 @@ body {
   flex-direction: column;
   justify-content: center;
 }
-.cabecera h1 { margin: 0; font-size: 28px; }
-.cabecera .autor { margin: 2px 0 0; font-size: 14px; }   /* mi nombre */
+.cabecera h1 { margin: 0; font-size: 26px; }
+.cabecera .autor { margin: 2px 0 0; font-size: 14px; }   /* subtítulo de la página */
 
 .pie { bottom: 0; height: 40px; }
 .pie p { margin: 0; line-height: 40px; font-size: 14px; }
@@ -138,6 +138,14 @@ th, td {
   color: #fff;
 }
 
+tbody td:first-child {              /* primera columna destacada (Lunes) */
+  background: #ffebee;
+  color: #c62828;
+  font-weight: bold;
+}
+
+abbr { text-decoration: none; }     /* abreviaturas sin subrayado */
+
 .combinada {                        /* fila 4 combinada y centrada */
   background: #ffcdd2;              /* rojo claro */
   font-weight: bold;
@@ -149,5 +157,5 @@ th, td {
   .contenedor { flex-direction: column; }   /* el menú pasa arriba */
   .menu { width: 100%; }
   .cajas { grid-template-columns: 1fr; }    /* las 3 cajas, una debajo de otra */
-  .cabecera h1 { font-size: 22px; }         /* título más pequeño */
+  .cabecera h1 { font-size: 18px; }         /* título más pequeño */
 }
