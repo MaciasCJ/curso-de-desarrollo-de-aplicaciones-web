@@ -22,8 +22,15 @@ body {
   z-index: 10;                      /* por encima del contenido */
 }
 
-.cabecera { top: 0; height: 70px; }
-.cabecera h1 { margin: 0; line-height: 70px; }
+.cabecera {
+  top: 0;
+  height: 70px;
+  display: flex;                    /* título y nombre apilados y centrados */
+  flex-direction: column;
+  justify-content: center;
+}
+.cabecera h1 { margin: 0; font-size: 28px; }
+.cabecera .autor { margin: 2px 0 0; font-size: 14px; }   /* mi nombre */
 
 .pie { bottom: 0; height: 40px; }
 .pie p { margin: 0; line-height: 40px; font-size: 14px; }

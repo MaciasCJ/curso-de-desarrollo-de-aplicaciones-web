@@ -3,9 +3,11 @@
   Estructura del proyecto (rutas relativas):
     carnaval/
     ├── index.html
-    ├── css/estilos.css
     ├── agrupaciones.html
-    └── imagenes/gran-teatro-falla.jpg
+    ├── css/
+    │   └── estilos.css
+    └── img/
+        └── gran-teatro-falla.jpg
 -->
 <html lang="es">
 <head>
@@ -14,14 +16,15 @@
   <title>Carnaval de Cádiz</title>
   <meta name="description" content="Página sobre el Carnaval de Cádiz - Examen Aplicaciones Web">
   <meta name="author" content="Jesús Macías Castro">
-  <!-- Ruta relativa a la hoja de estilos (carpeta css/); "?v=2" obliga a descargar la versión nueva -->
-  <link rel="stylesheet" href="css/estilos.css?v=4">
+  <!-- Ruta relativa a la hoja de estilos (carpeta css/); "?v=5" obliga a descargar la versión nueva -->
+  <link rel="stylesheet" href="css/estilos.css?v=5">
 </head>
 <body>
 
-  <!-- CABECERA FIJA: siempre visible arriba (position: fixed en el CSS) -->
+  <!-- CABECERA FIJA con título y mi nombre (position: fixed en el CSS) -->
   <header class="cabecera">
     <h1>Carnaval de Cádiz</h1>
+    <p class="autor">Jesús Macías Castro</p>
   </header>
 
   <!-- CONTENEDOR GENERAL: menú a la izquierda + contenido central -->
@@ -55,11 +58,11 @@
       </section>
 
       <!-- CAJA 2: imagen centrada y ajustada sin deformarse (object-fit) -->
-      <!-- Ruta relativa: carpeta imagenes/ junto a este index.html -->
+      <!-- Ruta relativa: carpeta img/ junto a este index.html -->
       <section class="caja" id="imagen">
         <h2>Gran Teatro Falla</h2>
         <div class="contenido centrado">
-          <img src="imagenes/gran-teatro-falla.jpg" alt="Fachada del Gran Teatro Falla de Cádiz">
+          <img src="img/gran-teatro-falla.jpg" alt="Fachada del Gran Teatro Falla de Cádiz">
         </div>
         <footer class="pie-caja">Sede del Concurso de Agrupaciones (COAC)</footer>
       </section>
@@ -69,11 +72,14 @@
         <h2>Semana del COAC</h2>
         <div class="contenido">
           <table>
-            <!-- Fila 1: destacada (encabezados th) -->
-            <tr class="destacada">
-              <th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th>
-            </tr>
-            <!-- Filas 2 y 3: datos -->
+            <!-- thead: fila 1 destacada (encabezados th) -->
+            <thead>
+              <tr class="destacada">
+                <th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th>
+              </tr>
+            </thead>
+            <!-- tbody: filas 2 y 3 con datos -->
+            <tbody>
             <tr>
               <td>Sesión 1</td><td>Sesión 2</td><td>Sesión 3</td><td>Sesión 4</td><td>Sesión 5</td>
             </tr>
@@ -84,6 +90,7 @@
             <tr>
               <td colspan="5" class="combinada">Gran Final en el Teatro Falla</td>
             </tr>
+            </tbody>
           </table>
         </div>
         <footer class="pie-caja">Horario orientativo</footer>

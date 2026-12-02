@@ -3,9 +3,11 @@
   Estructura del proyecto (rutas relativas):
     carnaval/
     ├── index.html
-    ├── css/estilos.css
     ├── agrupaciones.html
-    └── imagenes/gran-teatro-falla.jpg
+    ├── css/
+    │   └── estilos.css
+    └── img/
+        └── gran-teatro-falla.jpg
 -->
 <html lang="es">
 <head>
@@ -14,14 +16,15 @@
   <title>Agrupaciones - Carnaval de Cádiz</title>
   <meta name="description" content="Tipos de agrupaciones del Carnaval de Cádiz - Examen Aplicaciones Web">
   <meta name="author" content="Jesús Macías Castro">
-  <!-- Ruta relativa a la hoja de estilos (carpeta css/); "?v=2" obliga a descargar la versión nueva -->
-  <link rel="stylesheet" href="css/estilos.css?v=4">
+  <!-- Ruta relativa a la hoja de estilos (carpeta css/); "?v=5" obliga a descargar la versión nueva -->
+  <link rel="stylesheet" href="css/estilos.css?v=5">
 </head>
 <body>
 
-  <!-- CABECERA FIJA: siempre visible arriba (position: fixed en el CSS) -->
+  <!-- CABECERA FIJA con título y mi nombre (position: fixed en el CSS) -->
   <header class="cabecera">
     <h1>Agrupaciones del Carnaval</h1>
+    <p class="autor">Jesús Macías Castro</p>
   </header>
 
   <!-- CONTENEDOR GENERAL: menú a la izquierda + contenido central -->
