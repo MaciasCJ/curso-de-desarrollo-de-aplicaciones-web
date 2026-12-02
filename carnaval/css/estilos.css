@@ -152,6 +152,14 @@ abbr { text-decoration: none; }     /* abreviaturas sin subrayado */
   text-align: center;
 }
 
+/* ===== Efecto hover: al pasar el ratón por una caja, el rojo se atenúa ===== */
+.caja h2, .destacada th, tbody td:first-child {
+  transition: background .3s, color .3s;    /* cambio suave */
+}
+.caja:hover h2 { color: #e57373; }                  /* título en rojo más claro */
+.caja:hover .destacada th { background: #e57373; }  /* fila de días más clara */
+.caja:hover tbody td:first-child { color: #e57373; }
+
 /* ===== Responsive: en móviles y tablets todo en una sola columna ===== */
 @media (max-width: 800px) {
   .contenedor { flex-direction: column; }   /* el menú pasa arriba */
