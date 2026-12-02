@@ -16,7 +16,7 @@ body {
   position: fixed;                  /* se quedan quietos al hacer scroll */
   left: 0;
   right: 0;                         /* de lado a lado */
-  background: linear-gradient(90deg, #c62828, #ff9800);  /* gradiente CSS de rojo a naranja */
+  background: linear-gradient(90deg, #c62828 55%, #f4511e);  /* gradiente CSS: mayoría rojo, final naranja */
   color: #fff;
   text-align: center;
   z-index: 10;                      /* por encima del contenido */
@@ -152,13 +152,13 @@ abbr { text-decoration: none; }     /* abreviaturas sin subrayado */
   text-align: center;
 }
 
-/* ===== Efecto hover: al pasar el ratón por una caja, el rojo se atenúa ===== */
+/* ===== Efecto hover: al pasar el ratón por una caja, el rojo se atenúa a naranja ===== */
 .caja h2, .destacada th, tbody td:first-child {
   transition: background .3s, color .3s;    /* cambio suave */
 }
-.caja:hover h2 { color: #e57373; }                  /* título en rojo más claro */
-.caja:hover .destacada th { background: #e57373; }  /* fila de días más clara */
-.caja:hover tbody td:first-child { color: #e57373; }
+.caja:hover h2 { color: #ef6c00; }                  /* título en naranja */
+.caja:hover .destacada th { background: #ef6c00; }  /* fila de días en naranja */
+.caja:hover tbody td:first-child { color: #ef6c00; }
 
 /* ===== Responsive: en móviles y tablets todo en una sola columna ===== */
 @media (max-width: 800px) {
