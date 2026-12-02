@@ -1,0 +1,146 @@
+/* estilos.css - Carnaval de Cádiz · Jesús Macías Castro */
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }       /* el ancho incluye padding y borde */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #000;                 /* fondo negro */
+  min-height: 100vh;
+}
+
+/* ===== Cabecera y pie FIJOS ===== */
+.cabecera, .pie {
+  position: fixed;                  /* se quedan quietos al hacer scroll */
+  left: 0;
+  right: 0;                         /* de lado a lado */
+  background: linear-gradient(90deg, #4a148c, #c2185b);  /* gradiente CSS: morado a rosa */
+  color: #fff;
+  text-align: center;
+  z-index: 10;                      /* por encima del contenido */
+}
+
+.cabecera { top: 0; height: 70px; }
+.cabecera h1 { margin: 0; line-height: 70px; }
+
+.pie { bottom: 0; height: 40px; }
+.pie p { margin: 0; line-height: 40px; font-size: 14px; }
+
+/* ===== Contenedor: menú + contenido ===== */
+.contenedor {
+  display: flex;                    /* menú y cajas en fila */
+  gap: 20px;
+  padding: 90px 20px 60px;          /* hueco para la cabecera y el pie fijos */
+}
+
+/* ===== Menú izquierdo ===== */
+.menu {
+  width: 190px;
+  flex-shrink: 0;                   /* no se estrecha */
+  background: #1a1a1a;              /* gris muy oscuro sobre el fondo negro */
+  border-radius: 10px;
+  padding: 10px;
+  align-self: flex-start;           /* alto según su contenido */
+}
+
+.menu ul { list-style: none; margin: 0; padding: 0; }   /* sin viñetas */
+.menu li { margin: 8px 0; }
+
+.menu a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Botones negros que se ponen rojos al pasar el ratón. Orden: link, visited, hover */
+.menu a:link, .menu a:visited { background: #000; color: #fff; border: 1px solid #444; }
+.menu a:hover { background: #d32f2f; border-color: #d32f2f; }
+
+/* ===== Distribución central con CSS Grid ===== */
+.cajas {
+  flex: 1;                                  /* ocupa el resto del ancho */
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;  /* 3 cajas en fila (la tabla algo más ancha) */
+  gap: 20px;
+}
+
+.caja {
+  display: flex;
+  flex-direction: column;           /* título, contenido y pie apilados */
+  background: #fff;
+  border: 1px solid #999;           /* borde fino */
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.caja h2 {
+  margin: 0;
+  padding: 10px;
+  background: #fce4ec;
+  color: #4a148c;
+  font-size: 18px;
+}
+
+.contenido { flex: 1; padding: 10px; }      /* empuja el pie abajo */
+
+/* Pie propio de cada caja */
+.pie-caja {
+  padding: 6px 10px;
+  border-top: 1px solid #ccc;
+  font-size: 12px;
+  color: #666;
+  background: #fafafa;
+}
+
+/* ===== Caja 2: imagen centrada y ajustada ===== */
+.centrado {
+  display: flex;
+  justify-content: center;          /* centra en horizontal */
+  align-items: center;              /* centra en vertical */
+}
+
+.centrado img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;                /* llena el hueco SIN deformarse (recorta lo que sobra) */
+  object-position: center;          /* recorte centrado */
+  border-radius: 6px;
+}
+
+/* ===== Caja 3: tabla ===== */
+table {
+  width: 100%;
+  table-layout: fixed;              /* 5 columnas del mismo ancho */
+  border-collapse: collapse;        /* bordes simples, no dobles */
+  font-size: 11px;
+}
+
+th, td {
+  border: 1px solid #999;
+  padding: 6px 2px;
+  text-align: center;
+  overflow-wrap: anywhere;          /* parte las palabras largas */
+}
+
+.destacada th {                     /* primera fila destacada */
+  background: #6a1b9a;
+  color: #fff;
+}
+
+.combinada {                        /* fila 4 combinada y centrada */
+  background: #ffe0b2;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ===== Responsive: en móviles y tablets todo en una sola columna ===== */
+@media (max-width: 800px) {
+  .contenedor { flex-direction: column; }   /* el menú pasa arriba */
+  .menu { width: 100%; }
+  .cajas { grid-template-columns: 1fr; }    /* las 3 cajas, una debajo de otra */
+  .cabecera h1 { font-size: 22px; }         /* título más pequeño */
+}

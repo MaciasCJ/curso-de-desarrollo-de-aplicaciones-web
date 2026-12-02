@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  Estructura del proyecto (rutas relativas):
+    carnaval/
+    ├── index.html
+    ├── css/estilos.css
+    ├── agrupaciones.html
+    └── imagenes/gran-teatro-falla.jpg
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agrupaciones - Carnaval de Cádiz</title>
+  <meta name="description" content="Tipos de agrupaciones del Carnaval de Cádiz - Examen Aplicaciones Web">
+  <meta name="author" content="Jesús Macías Castro">
+  <!-- Ruta relativa a la hoja de estilos (carpeta css/) -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- CABECERA FIJA: siempre visible arriba (position: fixed en el CSS) -->
+  <header class="cabecera">
+    <h1>🎶 Agrupaciones del Carnaval</h1>
+  </header>
+
+  <!-- CONTENEDOR GENERAL: menú a la izquierda + contenido central -->
+  <div class="contenedor">
+
+    <!-- MENÚ DE NAVEGACIÓN IZQUIERDO (los enlaces externos se abren en otra pestaña) -->
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">🏠 Inicio</a></li>
+        <li><a href="agrupaciones.html">🎶 Agrupaciones</a></li>
+        <li><a href="https://www.andalucia.org/es/cadiz-eventos-carnaval-de-cadiz" target="_blank" rel="noopener">🎭 Carnaval de Cádiz</a></li>
+        <li><a href="https://es.wikipedia.org/wiki/Concurso_oficial_de_agrupaciones_del_carnaval_de_C%C3%A1diz" target="_blank" rel="noopener">🏆 Concurso (COAC)</a></li>
+        <li><a href="https://www.google.com" target="_blank" rel="noopener">🔍 Google</a></li>
+        <li><a href="https://drive.google.com/drive/folders/18fQaoX19dNbCV8nsUzMpIU-JXIjYCb52?usp=drive_link" target="_blank" rel="noopener">📁 Mi Google Drive</a></li>
+        <li><a href="../index.html">↩ Mi web</a></li>
+      </ul>
+    </nav>
+
+    <!-- CONTENIDO CENTRAL: misma rejilla de 3 cajas que la página de inicio -->
+    <main class="cajas">
+
+      <!-- CAJA 1: chirigotas -->
+      <section class="caja">
+        <h2>Chirigotas</h2>
+        <div class="contenido">
+          <p>Son las agrupaciones del humor. Con un disfraz llamativo (el "tipo"), cantan coplas para hacer reír y criticar la actualidad.</p>
+        </div>
+        <footer class="pie-caja">Humor y crítica</footer>
+      </section>
+
+      <!-- CAJA 2: comparsas -->
+      <section class="caja">
+        <h2>Comparsas</h2>
+        <div class="contenido">
+          <p>Destacan por la calidad de su música y sus letras, más poéticas y reivindicativas. Su pasodoble es el momento más esperado.</p>
+        </div>
+        <footer class="pie-caja">Música y poesía</footer>
+      </section>
+
+      <!-- CAJA 3: coros y cuartetos -->
+      <section class="caja">
+        <h2>Coros y cuartetos</h2>
+        <div class="contenido">
+          <p><strong>Coros:</strong> son los grupos más numerosos, con orquesta de guitarras y bandurrias. Cantan tangos subidos en bateas por la calle.</p>
+          <p><strong>Cuartetos:</strong> de 3 a 5 componentes que hacen humor teatral con su parodia.</p>
+        </div>
+        <footer class="pie-caja">Calle y teatro</footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PIE FIJO: siempre visible abajo -->
+  <footer class="pie">
+    <p>© 2026 Jesús Macías Castro · 2º SMR · IES Rafael Alberti</p>
+  </footer>
+
+</body>
+</html>

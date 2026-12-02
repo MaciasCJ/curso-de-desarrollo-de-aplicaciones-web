@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  Estructura del proyecto (rutas relativas):
+    carnaval/
+    ├── index.html
+    ├── css/estilos.css
+    ├── agrupaciones.html
+    └── imagenes/gran-teatro-falla.jpg
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carnaval de Cádiz</title>
+  <meta name="description" content="Página sobre el Carnaval de Cádiz - Examen Aplicaciones Web">
+  <meta name="author" content="Jesús Macías Castro">
+  <!-- Ruta relativa a la hoja de estilos (carpeta css/) -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- CABECERA FIJA: siempre visible arriba (position: fixed en el CSS) -->
+  <header class="cabecera">
+    <h1>🎭 Carnaval de Cádiz</h1>
+  </header>
+
+  <!-- CONTENEDOR GENERAL: menú a la izquierda + contenido central -->
+  <div class="contenedor">
+
+    <!-- MENÚ DE NAVEGACIÓN IZQUIERDO (los enlaces externos se abren en otra pestaña) -->
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">🏠 Inicio</a></li>
+        <li><a href="agrupaciones.html">🎶 Agrupaciones</a></li>
+        <li><a href="https://www.andalucia.org/es/cadiz-eventos-carnaval-de-cadiz" target="_blank" rel="noopener">🎭 Carnaval de Cádiz</a></li>
+        <li><a href="https://es.wikipedia.org/wiki/Concurso_oficial_de_agrupaciones_del_carnaval_de_C%C3%A1diz" target="_blank" rel="noopener">🏆 Concurso (COAC)</a></li>
+        <li><a href="https://www.google.com" target="_blank" rel="noopener">🔍 Google</a></li>
+        <li><a href="https://drive.google.com/drive/folders/18fQaoX19dNbCV8nsUzMpIU-JXIjYCb52?usp=drive_link" target="_blank" rel="noopener">📁 Mi Google Drive</a></li>
+        <li><a href="../index.html">↩ Mi web</a></li>
+      </ul>
+    </nav>
+
+    <!-- CONTENIDO CENTRAL: 3 cajas en fila (CSS Grid) -->
+    <main class="cajas">
+
+      <!-- CAJA 1: texto informativo -->
+      <section class="caja" id="info">
+        <h2>La fiesta</h2>
+        <div class="contenido">
+          <p>El Carnaval de Cádiz se celebra cada febrero y es una de las fiestas más populares de España.</p>
+          <p>Su protagonista es la crítica con humor: chirigotas, comparsas, coros y cuartetos cantan coplas sobre la actualidad.</p>
+          <p>Las agrupaciones compiten en el Concurso Oficial (COAC) del Gran Teatro Falla.</p>
+        </div>
+        <footer class="pie-caja">Fuente: tradición gaditana</footer>
+      </section>
+
+      <!-- CAJA 2: imagen centrada y ajustada sin deformarse (object-fit) -->
+      <!-- Ruta relativa: carpeta imagenes/ junto a este index.html -->
+      <section class="caja" id="imagen">
+        <h2>Gran Teatro Falla</h2>
+        <div class="contenido centrado">
+          <img src="imagenes/gran-teatro-falla.jpg" alt="Fachada del Gran Teatro Falla de Cádiz">
+        </div>
+        <footer class="pie-caja">Sede del Concurso de Agrupaciones (COAC)</footer>
+      </section>
+
+      <!-- CAJA 3: tabla de lunes a viernes -->
+      <section class="caja" id="horario">
+        <h2>Semana del COAC</h2>
+        <div class="contenido">
+          <table>
+            <!-- Fila 1: destacada (encabezados th) -->
+            <tr class="destacada">
+              <th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th>
+            </tr>
+            <!-- Filas 2 y 3: datos -->
+            <tr>
+              <td>Sesión 1</td><td>Sesión 2</td><td>Sesión 3</td><td>Sesión 4</td><td>Sesión 5</td>
+            </tr>
+            <tr>
+              <td>20:00</td><td>20:00</td><td>20:00</td><td>20:00</td><td>20:00</td>
+            </tr>
+            <!-- Fila 4: una sola celda que ocupa las 5 columnas (colspan) y centrada -->
+            <tr>
+              <td colspan="5" class="combinada">Gran Final en el Teatro Falla</td>
+            </tr>
+          </table>
+        </div>
+        <footer class="pie-caja">Horario orientativo</footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PIE FIJO: siempre visible abajo -->
+  <footer class="pie">
+    <p>© 2026 Jesús Macías Castro · 2º SMR · IES Rafael Alberti</p>
+  </footer>
+
+</body>
+</html>
