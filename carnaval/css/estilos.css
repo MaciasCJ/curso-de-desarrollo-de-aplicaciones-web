@@ -152,13 +152,20 @@ abbr { text-decoration: none; }     /* abreviaturas sin subrayado */
   text-align: center;
 }
 
-/* ===== Efecto hover: al pasar el ratón por una caja, el rojo se atenúa a naranja ===== */
-.caja h2, .destacada th, tbody td:first-child {
-  transition: background .3s, color .3s;    /* cambio suave */
+/* ===== Efecto hover: al pasar el ratón, la caja entera se tiñe de naranja intenso ===== */
+.caja, .caja h2, .pie-caja, .destacada th, tbody td:first-child, .combinada {
+  transition: background .3s, color .3s, border-color .3s, box-shadow .3s;   /* cambio suave */
 }
-.caja:hover h2 { color: #ef6c00; }                  /* título en naranja */
-.caja:hover .destacada th { background: #ef6c00; }  /* fila de días en naranja */
-.caja:hover tbody td:first-child { color: #ef6c00; }
+.caja:hover {
+  background: #ffe0b2;              /* fondo naranja claro */
+  border-color: #ff6d00;            /* borde naranja intenso */
+  box-shadow: 0 0 14px #ff6d00;     /* brillo naranja alrededor */
+}
+.caja:hover h2 { background: #ff6d00; color: #fff; }          /* título naranja intenso */
+.caja:hover .pie-caja { background: #ffcc80; color: #4e2600; } /* pie de la caja */
+.caja:hover .destacada th { background: #ff6d00; }            /* fila de días */
+.caja:hover tbody td:first-child { background: #ffcc80; color: #e65100; }
+.caja:hover .combinada { background: #ffcc80; }                /* fila combinada */
 
 /* ===== Responsive: en móviles y tablets todo en una sola columna ===== */
 @media (max-width: 800px) {
