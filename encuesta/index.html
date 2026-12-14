@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encuesta - Jesús Macías Castro</title>
+  <meta name="description" content="Encuesta de opinión sobre mi web (formularios HTML5)">
+  <meta name="author" content="Jesús Macías Castro">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header>
+    <h1>Encuesta sobre mi web</h1>
+    <p>Dame tu opinión en menos de un minuto</p>
+  </header>
+
+  <main>
+    <!-- GitHub Pages no ejecuta PHP: con method="get" los datos viajan en la URL
+         hasta gracias.html. En un servidor real usaríamos action="procesar.php" y method="post". -->
+    <form id="encuesta" action="gracias.html" method="get">
+
+      <fieldset>
+        <legend>Sobre ti</legend>
+
+        <!-- label for = id del control; name = nombre con el que viaja el dato -->
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" minlength="2" maxlength="40" required>
+        </div>
+        <div class="campo">
+          <label for="email">Correo (opcional)</label>
+          <input type="email" id="email" name="email" placeholder="nombre@ejemplo.es">
+        </div>
+        <div class="campo">
+          <label for="edad">Edad</label>
+          <input type="number" id="edad" name="edad" min="10" max="99">
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha de la visita</label>
+          <input type="date" id="fecha" name="fecha">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tu opinión</legend>
+
+        <div class="campo">
+          <label for="nota">Nota de la web (1-10)</label>
+          <input type="range" id="nota" name="nota" min="1" max="10" step="1" value="8">
+        </div>
+
+        <!-- Lista desplegable -->
+        <div class="campo">
+          <label for="navegador">Navegador</label>
+          <select id="navegador" name="navegador">
+            <option value="chrome" selected>Chrome</option>
+            <option value="firefox">Firefox</option>
+            <option value="edge">Edge</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="color">Color favorito para la web</label>
+          <input type="color" id="color" name="color" value="#c62828">
+        </div>
+      </fieldset>
+
+      <!-- Radios: todos con el mismo name → solo se puede elegir una opción -->
+      <fieldset>
+        <legend>Sección favorita</legend>
+        <label><input type="radio" name="seccion" value="tema4" checked> Prácticas del Tema 4</label>
+        <label><input type="radio" name="seccion" value="carnaval"> Carnaval de Cádiz</label>
+        <label><input type="radio" name="seccion" value="portada"> Portada</label>
+      </fieldset>
+
+      <!-- Casillas: se pueden marcar varias -->
+      <fieldset>
+        <legend>¿Qué te ha gustado?</legend>
+        <label><input type="checkbox" name="gusta" value="diseno" checked> Diseño</label>
+        <label><input type="checkbox" name="gusta" value="colores"> Colores</label>
+        <label><input type="checkbox" name="gusta" value="contenido"> Contenido</label>
+        <label><input type="checkbox" name="gusta" value="movil"> Versión móvil</label>
+      </fieldset>
+
+      <div class="campo">
+        <label for="comentarios">Comentarios</label>
+        <textarea id="comentarios" name="comentarios" rows="4" cols="40" maxlength="300"
+                  placeholder="¿Qué mejorarías?"></textarea>
+      </div>
+
+      <button type="submit">Enviar encuesta</button>
+      <button type="reset">Borrar</button>
+    </form>
+
+    <p class="volver"><a href="../index.html">↩ Volver a mi web</a></p>
+  </main>
+
+  <footer>
+    <p>© 2026 Jesús Macías Castro · 2º SMR · IES Rafael Alberti</p>
+  </footer>
+
+</body>
+</html>
