@@ -1,43 +1,62 @@
 <!DOCTYPE html>
+<!-- ============================================================
+     encuesta/index.html - Encuesta sobre mi web
+     Autor: Jesús Macías Castro · 2º SMR · Aplicaciones Web
+     Práctica de formularios HTML5 (manual, págs. 32-34)
+     ============================================================ -->
 <html lang="es">
 <head>
+  <!-- Codificación de caracteres: permite tildes y la ñ -->
   <meta charset="utf-8">
+  <!-- Hace que la página se adapte al ancho del móvil -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Encuesta - Jesús Macías Castro</title>
   <meta name="description" content="Encuesta de opinión sobre mi web (formularios HTML5)">
   <meta name="author" content="Jesús Macías Castro">
-  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Hoja de estilos externa (?v=2 obliga al navegador a cargar la versión nueva) -->
+  <link rel="stylesheet" href="css/estilos.css?v=2">
 </head>
 <body>
 
+  <!-- Cabecera de la página -->
   <header>
     <h1>Encuesta sobre mi web</h1>
     <p>Dame tu opinión en menos de un minuto</p>
   </header>
 
   <main>
-    <!-- GitHub Pages no ejecuta PHP: con method="get" los datos viajan en la URL
+    <!-- ELEMENTO FORM
+         - action: página que recibe los datos al pulsar "Enviar".
+         - method: forma de enviarlos. "get" = en la URL; "post" = ocultos.
+         GitHub Pages no ejecuta PHP: con method="get" los datos viajan en la URL
          hasta gracias.html. En un servidor real usaríamos action="procesar.php" y method="post". -->
     <form id="encuesta" action="gracias.html" method="get">
 
+      <!-- FIELDSET agrupa campos relacionados; LEGEND es el título del grupo -->
       <fieldset>
         <legend>Sobre ti</legend>
 
-        <!-- label for = id del control; name = nombre con el que viaja el dato -->
+        <!-- label for = id del control (al pulsar el texto se activa el campo);
+             name = nombre con el que viaja el dato -->
         <div class="campo">
           <label for="nombre">Nombre</label>
+          <!-- required: obligatorio · minlength/maxlength: nº mínimo y máximo de letras -->
           <input type="text" id="nombre" name="nombre" minlength="2" maxlength="40" required>
         </div>
         <div class="campo">
           <label for="email">Correo (opcional)</label>
+          <!-- type="email": el navegador comprueba que tenga formato de correo (con @).
+               placeholder: texto de ejemplo que desaparece al escribir -->
           <input type="email" id="email" name="email" placeholder="nombre@ejemplo.es">
         </div>
         <div class="campo">
           <label for="edad">Edad</label>
+          <!-- type="number" solo admite números; min y max marcan el rango válido -->
           <input type="number" id="edad" name="edad" min="10" max="99">
         </div>
         <div class="campo">
           <label for="fecha">Fecha de la visita</label>
+          <!-- type="date" muestra un calendario para elegir el día -->
           <input type="date" id="fecha" name="fecha">
         </div>
       </fieldset>
@@ -47,10 +66,16 @@
 
         <div class="campo">
           <label for="nota">Nota de la web (1-10)</label>
-          <input type="range" id="nota" name="nota" min="1" max="10" step="1" value="8">
+          <!-- Barra deslizante (type="range") de 1 a 10, de 1 en 1, empieza en 8.
+               OUTPUT muestra el número elegido encima de la barra (lo mueve el script de abajo). -->
+          <div class="barra">
+            <output id="valor" for="nota">8</output>
+            <input type="range" id="nota" name="nota" min="1" max="10" step="1" value="8">
+          </div>
         </div>
 
-        <!-- Lista desplegable -->
+        <!-- SELECT: lista desplegable; cada OPTION es una opción.
+             selected = opción marcada por defecto -->
         <div class="campo">
           <label for="navegador">Navegador</label>
           <select id="navegador" name="navegador">
@@ -63,11 +88,13 @@
 
         <div class="campo">
           <label for="color">Color favorito para la web</label>
+          <!-- type="color" abre un selector de color; value = color inicial (rojo) -->
           <input type="color" id="color" name="color" value="#c62828">
         </div>
       </fieldset>
 
-      <!-- Radios: todos con el mismo name → solo se puede elegir una opción -->
+      <!-- RADIOS: todos con el mismo name → solo se puede elegir una opción.
+           checked = opción marcada al cargar la página -->
       <fieldset>
         <legend>Sección favorita</legend>
         <label><input type="radio" name="seccion" value="tema4" checked> Prácticas del Tema 4</label>
@@ -75,7 +102,7 @@
         <label><input type="radio" name="seccion" value="portada"> Portada</label>
       </fieldset>
 
-      <!-- Casillas: se pueden marcar varias -->
+      <!-- CHECKBOX (casillas): se pueden marcar varias a la vez -->
       <fieldset>
         <legend>¿Qué te ha gustado?</legend>
         <label><input type="checkbox" name="gusta" value="diseno" checked> Diseño</label>
@@ -84,22 +111,43 @@
         <label><input type="checkbox" name="gusta" value="movil"> Versión móvil</label>
       </fieldset>
 
+      <!-- TEXTAREA: texto de varias líneas. rows/cols = tamaño; maxlength = máx. 300 letras -->
       <div class="campo">
         <label for="comentarios">Comentarios</label>
         <textarea id="comentarios" name="comentarios" rows="4" cols="40" maxlength="300"
                   placeholder="¿Qué mejorarías?"></textarea>
       </div>
 
+      <!-- submit: envía el formulario · reset: deja todo como al principio -->
       <button type="submit">Enviar encuesta</button>
       <button type="reset">Borrar</button>
     </form>
 
+    <!-- Enlace de vuelta a la portada (carpeta de arriba: ../) -->
     <p class="volver"><a href="../index.html">↩ Volver a mi web</a></p>
   </main>
 
+  <!-- Pie de página -->
   <footer>
     <p>© 2026 Jesús Macías Castro · 2º SMR · IES Rafael Alberti</p>
   </footer>
+
+  <!-- Script: pone el número de la nota encima del círculo de la barra -->
+  <script>
+    const barra = document.getElementById('nota');   // la barra deslizante
+    const valor = document.getElementById('valor');  // el número de arriba
+
+    function mostrarNota() {
+      valor.textContent = barra.value;                       // escribe la nota
+      const pos = (barra.value - barra.min) / (barra.max - barra.min); // 0 a 1
+      valor.style.left = `calc(${pos * 100}% + ${8 - pos * 16}px)`; // lo sitúa sobre el círculo
+    }
+
+    barra.addEventListener('input', mostrarNota);  // al mover la barra
+    document.getElementById('encuesta')
+      .addEventListener('reset', () => setTimeout(mostrarNota)); // al pulsar "Borrar"
+    mostrarNota();                                 // al cargar la página
+  </script>
 
 </body>
 </html>

@@ -1,56 +1,82 @@
-/* estilos.css - Encuesta · Jesús Macías Castro */
+/* ============================================================
+   estilos.css - Encuesta · Jesús Macías Castro · 2º SMR
+   Estilos de encuesta/index.html y encuesta/gracias.html
+   ============================================================ */
 
+/* ---------- Página en general ---------- */
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f6fa;
-  color: #222;
+  margin: 0;                                   /* quita el margen blanco del navegador */
+  font-family: Arial, Helvetica, sans-serif;   /* tipo de letra (con alternativas) */
+  background: #f4f6fa;                         /* fondo gris muy claro */
+  color: #222;                                 /* texto casi negro */
 }
 
-/* Cabecera y pie con degradado rojo (como la web del carnaval) */
+/* ---------- Cabecera y pie ---------- */
+/* Degradado rojo → naranja, igual que la web del carnaval */
 header, footer {
   background: linear-gradient(90deg, #c62828 55%, #f4511e);
   color: #fff;
   text-align: center;
   padding: 12px;
 }
-header h1 { margin: 0; }
-header p  { margin: 4px 0 0; }
-footer p  { margin: 0; font-size: 14px; }
+header h1 { margin: 0; }                  /* título sin margen extra */
+header p  { margin: 4px 0 0; }            /* subtítulo pegado al título */
+footer p  { margin: 0; font-size: 14px; } /* texto del pie más pequeño */
 
-/* Caja del formulario centrada */
+/* ---------- Caja del formulario ---------- */
+/* Caja blanca centrada (margin auto) con un ancho máximo de 600px */
 #encuesta, .gracias {
   max-width: 600px;
   margin: 1.5rem auto;
   padding: 1rem;
   background: #fff;
-  border: 2px solid #708090;
-  border-radius: 10px;
+  border: 2px solid #708090;   /* borde gris pizarra */
+  border-radius: 10px;         /* esquinas redondeadas */
 }
 
-/* Cada campo: etiqueta a la izquierda y control que se adapta al ancho */
+/* ---------- Cada campo ---------- */
+/* Flexbox: etiqueta a la izquierda y control a la derecha.
+   flex-wrap hace que en móvil el control baje debajo de la etiqueta. */
 .campo { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .75rem 0; }
-.campo label { flex: 0 0 11rem; font-weight: bold; }
+.campo label { flex: 0 0 11rem; font-weight: bold; }   /* etiqueta de ancho fijo */
 .campo input, .campo select, .campo textarea {
-  flex: 1 1 14rem; padding: .4rem; border: 1px solid #708090; font: inherit;
+  flex: 1 1 14rem;            /* ocupa el espacio que sobra */
+  padding: .4rem;
+  border: 1px solid #708090;
+  font: inherit;              /* misma letra que el resto de la página */
 }
 
-/* Grupos de controles */
-fieldset { border: 1px dotted #888; margin: 1rem 0; border-radius: 6px; }
-legend { font-weight: bold; color: #c62828; }
-fieldset > label { display: inline-block; margin: .3rem 1rem .3rem 0; }
+/* ---------- Barra de la nota con su número encima ---------- */
+/* position: relative → el número se coloca respecto a esta caja */
+.barra { flex: 1 1 14rem; position: relative; padding-top: 1.8rem; }
+.barra input { width: 100%; margin: 0; padding: 0; border: 0; accent-color: #c62828; }
+/* El número: posición absoluta arriba; el script cambia su "left" */
+.barra output {
+  position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);          /* lo centra sobre el círculo */
+  background: #c62828; color: #fff;
+  font-weight: bold; padding: 0 .45rem; border-radius: 6px;
+}
 
-/* Botones */
+/* ---------- Grupos de controles (fieldset) ---------- */
+fieldset { border: 1px dotted #888; margin: 1rem 0; border-radius: 6px; }
+legend { font-weight: bold; color: #c62828; }                      /* título del grupo en rojo */
+fieldset > label { display: inline-block; margin: .3rem 1rem .3rem 0; } /* radios y casillas en fila */
+
+/* ---------- Botones ---------- */
 button {
   padding: .6rem 1.2rem; margin-right: .5rem;
   background: #000; color: #fff; border: 0; border-radius: 10px;
-  font-weight: bold; cursor: pointer;
+  font-weight: bold; cursor: pointer;   /* manita al pasar el ratón */
 }
-button:hover { background: #c62828; }
+button:hover { background: #c62828; }   /* se vuelven rojos al pasar el ratón */
 
-/* Foco visible con teclado y borde rojo si un campo es incorrecto */
+/* ---------- Validación y accesibilidad ---------- */
+/* Contorno naranja al llegar a un campo con el teclado (tecla Tab) */
 :is(input, select, textarea):focus-visible { outline: 3px solid #f4511e; }
+/* Borde rojo si el usuario deja un campo mal rellenado */
 input:user-invalid { border-color: #c62828; }
 
+/* ---------- Enlace de volver ---------- */
 .volver { text-align: center; }
 .volver a { color: #c62828; font-weight: bold; }

@@ -1,11 +1,17 @@
 <!DOCTYPE html>
+<!-- ============================================================
+     encuesta/gracias.html - Página de agradecimiento
+     Autor: Jesús Macías Castro · 2º SMR · Aplicaciones Web
+     Es la página "action" del formulario: se abre al enviar la encuesta.
+     ============================================================ -->
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">                                                  <!-- tildes y ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">    <!-- adaptable al móvil -->
   <title>¡Gracias! - Encuesta</title>
   <meta name="author" content="Jesús Macías Castro">
-  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Usa la misma hoja de estilos que la encuesta -->
+  <link rel="stylesheet" href="css/estilos.css?v=2">
 </head>
 <body>
 
@@ -14,10 +20,12 @@
   </header>
 
   <!-- Página de destino del formulario (action="gracias.html").
-       Los datos enviados aparecen en la barra de direcciones (method="get"). -->
+       Los datos enviados aparecen en la barra de direcciones (method="get"),
+       con el formato ?nombre=valor&otro=valor -->
   <main class="gracias">
     <p>Tu encuesta se ha enviado correctamente.</p>
     <p>Fíjate en la barra de direcciones: ahí viajan tus respuestas (<code>?nombre=…&amp;nota=…</code>).</p>
+    <!-- Enlaces: volver a la encuesta (misma carpeta) o a la portada (carpeta de arriba) -->
     <p class="volver"><a href="index.html">Hacer otra encuesta</a> · <a href="../index.html">↩ Volver a mi web</a></p>
   </main>
 
