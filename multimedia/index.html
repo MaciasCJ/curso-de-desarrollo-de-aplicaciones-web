@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     multimedia/index.html - Contenido multimedia
+     Autor: Jesús Macías Castro · 2º SMR · Aplicaciones Web
+     Manual, cap. 16 "Vídeo, audio y canvas" (pág. 30) + animaciones con @keyframes
+     ============================================================ -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">                                                 <!-- tildes y ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">   <!-- adaptable al móvil -->
+  <title>Contenido multimedia - Jesús Macías Castro</title>
+  <meta name="author" content="Jesús Macías Castro">
+  <link rel="stylesheet" href="css/estilos.css?v=1">
+</head>
+<body>
+
+  <header>
+    <h1>Contenido multimedia</h1>
+    <p>Vídeo, audio y galería de imágenes con HTML5 y CSS3</p>
+  </header>
+
+  <main>
+    <!-- ========== 1. VÍDEO ==========
+         controls: botones de reproducir, pausa, volumen y pantalla completa
+         poster:   imagen que se ve antes de darle al play
+         preload="metadata": solo descarga la duración y el tamaño, no el vídeo entero -->
+    <section class="bloque">
+      <h2>Vídeo: Introducción a HTML</h2>
+      <video controls width="640" poster="img/html5-esfera.jpg" preload="metadata">
+        <!-- SOURCE indica el archivo y su formato (MP4 con H.264 es el más compatible) -->
+        <source src="video/introduccion-html.mp4" type="video/mp4">
+        <!-- Este texto solo aparece si el navegador no admite vídeo -->
+        Tu navegador no admite vídeo HTML5.
+      </video>
+    </section>
+
+    <!-- ========== 2. AUDIO ==========
+         Mismos atributos que video. Sin autoplay: el sonido nunca empieza solo (buena práctica) -->
+    <section class="bloque">
+      <h2>Audio</h2>
+      <audio controls preload="metadata">
+        <!-- .m4a es audio AAC dentro de un contenedor MP4 → type="audio/mp4" -->
+        <source src="audio/audio-html.m4a" type="audio/mp4">
+        <p>Tu navegador no admite el elemento audio.</p>
+      </audio>
+    </section>
+
+    <!-- ========== 3. GALERÍA DINÁMICA ==========
+         Las tres imágenes están una encima de otra y una animación CSS (@keyframes)
+         las va mostrando por turnos. Cada FIGURE lleva su pie de foto (FIGCAPTION). -->
+    <section class="bloque">
+      <h2>Galería dinámica</h2>
+      <div class="galeria">
+        <figure>
+          <img src="img/codigo.jpg" alt="Código HTML y CSS en un editor">
+          <figcaption>Código HTML en un editor</figcaption>
+        </figure>
+        <figure>
+          <img src="img/html5-esfera.jpg" alt="Logotipo de HTML5 dentro de una esfera azul">
+          <figcaption>HTML5, el lenguaje de la web</figcaption>
+        </figure>
+        <figure>
+          <img src="img/html5-logo.png" alt="Logotipo oficial de HTML5">
+          <figcaption>Logotipo oficial de HTML5</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Enlace de vuelta a la portada (carpeta de arriba: ../) -->
+    <p class="volver"><a href="../index.html">↩ Volver a mi web</a></p>
+  </main>
+
+  <footer>
+    <p>© 2026 Jesús Macías Castro · 2º SMR · IES Rafael Alberti</p>
+  </footer>
+
+</body>
+</html>
