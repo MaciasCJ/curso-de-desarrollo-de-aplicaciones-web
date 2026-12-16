@@ -26,11 +26,19 @@
 
   <main>
     <!-- ELEMENTO FORM
-         - action: página que recibe los datos al pulsar "Enviar".
-         - method: forma de enviarlos. "get" = en la URL; "post" = ocultos.
-         GitHub Pages no ejecuta PHP: con method="get" los datos viajan en la URL
-         hasta gracias.html. En un servidor real usaríamos action="procesar.php" y method="post". -->
-    <form id="encuesta" action="gracias.html" method="get">
+         - action: servidor que recibe los datos al pulsar "Enviar". GitHub Pages no
+           ejecuta PHP, así que los mandamos al servidor de FormSubmit, que me los
+           reenvía por correo (con los archivos adjuntos).
+         - method="post": los datos viajan ocultos, no en la URL.
+         - enctype="multipart/form-data": obligatorio para poder enviar archivos. -->
+    <form id="encuesta" action="https://formsubmit.co/jmaccas030608@gmail.com"
+          method="post" enctype="multipart/form-data">
+
+      <!-- Campos ocultos (type="hidden") con instrucciones para FormSubmit -->
+      <input type="hidden" name="_subject" value="Nueva respuesta de la encuesta">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next"
+             value="https://maciascj.github.io/curso-de-desarrollo-de-aplicaciones-web/encuesta/gracias.html">
 
       <!-- FIELDSET agrupa campos relacionados; LEGEND es el título del grupo -->
       <fieldset>
@@ -98,6 +106,7 @@
       <fieldset>
         <legend>Sección favorita</legend>
         <label><input type="radio" name="seccion" value="tema4" checked> Prácticas del Tema 4</label>
+        <label><input type="radio" name="seccion" value="tema41"> Tema 4.1 (encuesta y multimedia)</label>
         <label><input type="radio" name="seccion" value="carnaval"> Carnaval de Cádiz</label>
         <label><input type="radio" name="seccion" value="portada"> Portada</label>
       </fieldset>
@@ -116,6 +125,14 @@
         <label for="comentarios">Comentarios</label>
         <textarea id="comentarios" name="comentarios" rows="4" cols="40" maxlength="300"
                   placeholder="¿Qué mejorarías?"></textarea>
+      </div>
+
+      <!-- type="file": botón para adjuntar archivos desde el ordenador.
+           multiple = se pueden elegir varios · accept = tipos de archivo permitidos -->
+      <div class="campo">
+        <label for="adjuntos">Adjuntar documentos (máx. 10 MB en total)</label>
+        <input type="file" id="adjuntos" name="attachment" multiple
+               accept=".pdf,.doc,.docx,.odt,.txt,.jpg,.jpeg,.png">
       </div>
 
       <!-- submit: envía el formulario · reset: deja todo como al principio -->
@@ -147,6 +164,17 @@
     document.getElementById('encuesta')
       .addEventListener('reset', () => setTimeout(mostrarNota)); // al pulsar "Borrar"
     mostrarNota();                                 // al cargar la página
+
+    // Antes de enviar: comprueba que los adjuntos no pasen de 10 MB en total
+    document.getElementById('encuesta').addEventListener('submit', (e) => {
+      const archivos = document.getElementById('adjuntos').files;
+      let total = 0;
+      for (const a of archivos) total += a.size;           // suma los tamaños
+      if (total > 10 * 1024 * 1024) {
+        alert('Los archivos ocupan más de 10 MB. Elige otros más pequeños.');
+        e.preventDefault();                                // no envía el formulario
+      }
+    });
   </script>
 
 </body>
